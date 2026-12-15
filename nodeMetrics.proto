@@ -34,6 +34,7 @@ message Event {
         ResidentCountryPayload  resident_country = 15;
         STUNDetectionPayload stun_detection = 16;
         NatMethodResult nat_method = 17;
+        BeneficiaryChangePayload beneficiary_change = 18;
     }
 }
 
@@ -116,4 +117,16 @@ message ResidentCountryPayload{
 message NatMethodResult {
     string method = 1;
     bool success = 2;
+}
+
+// BeneficiaryChangePayload is reported by a provider when its beneficiary (payout address)
+// changes. Addresses are 0x-prefixed lowercase hex.
+message BeneficiaryChangePayload {
+    // previous_beneficiary is the address earnings were paid out to before the change.
+    // Empty if it could not be determined.
+    string previous_beneficiary = 1;
+    string beneficiary = 2;
+    // stage is "saved" when the new beneficiary is set on the node, and "submitted"
+    // when the node submits the settlement that changes it on-chain.
+    string stage = 3;
 }
